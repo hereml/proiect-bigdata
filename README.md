@@ -1,33 +1,13 @@
-# Proiect Big Data – P3 New York Taxi
+# Proiect: P3 – New York Taxi (NYC TLC Trip Record Data)
 
-Scenariu Big Data pentru achiziția, stocarea și analiza datelor despre cursele taxiurilor galbene din New York (NYC TLC Trip Record Data).
+## Obiectivul 1 – Colectarea și pregătirea datelor
 
-## Date
-- **Sursa:** https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
-- **Perioada:** ianuarie–iunie 2024 și ianuarie–iunie 2025 (înainte și după introducerea taxei de congestie din Manhattan, ianuarie 2025)
-- **Fișiere:** 12 fișiere Parquet (Yellow Taxi) + `taxi_zone_lookup.csv`
+Pentru proiect am ales datele NYC TLC despre cursele taxiurilor galbene din New York, pentru perioadele ianuarie–iunie 2024 și ianuarie–iunie 2025, în total 12 fișiere Parquet, la care se adaugă tabelul de zone `taxi_zone_lookup.csv`. Am selectat aceleași luni din doi ani consecutivi pentru a putea compara perioada dinainte și de după introducerea taxei de congestie din Manhattan, în ianuarie 2025.
 
-## Tehnologii
-- Python 3.12 (urllib) – colectarea datelor
-- Apache Spark 3.5 (PySpark) – pregătirea datelor
-- Java 17 – necesar pentru rularea Apache Spark
+Implementarea a fost realizată local, în VS Code, folosind Python 3.12 într-un mediu virtual și Apache Spark 3.5 (PySpark).
 
-## Obiective
-| Obiectiv | Descriere | Fișier | Status |
-|---|---|---|---|
-| O1 | Colectarea și pregătirea datelor | `o1_colectare_pregatire.py` | ✅ Finalizat |
-| O2 | Stocarea datelor (Apache Hive) | – | În lucru |
-| O3 | Analiza datelor | – | Urmează |
+Colectarea datelor s-a făcut automat, prin descărcarea fișierelor cu biblioteca Python `urllib`. Pregătirea a fost realizată cu Apache Spark: fișierele lunare au fost aduse la o schemă comună, deoarece tipurile unor coloane diferă de la o lună la alta. Apoi datele au fost curățate prin eliminarea duplicatelor, a curselor din afara perioadei analizate și a valorilor imposibile (durată, distanță, tarif, viteză, număr de pasageri, zone necunoscute).
 
-## Rezultate O1
-- Înregistrări brute: **44.415.477**
-- Înregistrări curate: **40.419.584** (9% eliminate)
-- Ieșire: Parquet partiționat pe an și lună
+Setul de date a fost completat cu atribute derivate (viteză medie, procent de bacșiș, tip de plată, oră, zi a săptămânii) și cu numele zonelor de plecare și destinație, prin integrarea tabelului de zone. La final a fost generat un raport de calitate.
 
-## Rulare
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    python o1_colectare_pregatire.py
-
-Datele nu sunt incluse în repository; se descarcă automat la rulare.
+Din cele **44.415.477** de înregistrări inițiale au rămas **40.419.584** (9% eliminate). Acestea sunt salvate în format Parquet, partiționate pe an și lună.
