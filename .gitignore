@@ -1,0 +1,8 @@
+.venv/
+data/
+metastore_db/
+warehouse/
+spark-warehouse/
+derby.log
+*.zip
+.DS_Store
